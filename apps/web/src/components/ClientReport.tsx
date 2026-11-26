@@ -58,18 +58,24 @@ export function ClientReport({
     ? (view.cells?.maqAxlModelo?.innerText || 'ST-40AXL')
     : machine === 'menor'
     ? (view.cells?.maqMenorModelo?.innerText || 'ST-20E')
+    : machine === 'otra'
+    ? (view.cells?.maqOtraModelo?.innerText || 'ST-30AX')
     : (view.cells?.maqAxModelo?.innerText || 'ST-40AX');
 
   const machineHolding = machine === 'axl'
     ? (view.cells?.maqAxlHolding?.innerText || '70.1')
     : machine === 'menor'
     ? (view.cells?.maqMenorHolding?.innerText || '45.0')
+    : machine === 'otra'
+    ? (view.cells?.maqOtraHolding?.innerText || '52.9')
     : (view.cells?.maqAxHolding?.innerText || '70.1');
 
   const machineCaudal = machine === 'axl'
     ? (view.cells?.maqAxlCaudal?.innerText || '114,173')
     : machine === 'menor'
     ? (view.cells?.maqMenorCaudal?.innerText || '82,500')
+    : machine === 'otra'
+    ? (view.cells?.maqOtraCaudal?.innerText || '122,328')
     : (view.cells?.maqAxCaudal?.innerText || '163,104');
 
   // Grain label

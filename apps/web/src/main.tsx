@@ -130,10 +130,10 @@ function App(){
   const title=customTitle || window.prompt('Ingrese un nombre para este escenario:',defaultTitle);
   if(!title)return false;
   const metric=(id:string)=>view.cells[id]?.innerText||'';
-  const selectedModelId=machine==='axl'?'maqAxlModelo':machine==='menor'?'maqMenorModelo':'maqAxModelo';
-  const selectedCaudalId=machine==='axl'?'maqAxlCaudal':machine==='menor'?'maqMenorCaudal':'maqAxCaudal';
-  const selectedHoldingId=machine==='axl'?'maqAxlHolding':machine==='menor'?'maqMenorHolding':'maqAxHolding';
-  const machineTypeName=machine==='axl'?'AXL (Larga)':machine==='menor'?'Económica':'AX (Estándar)';
+  const selectedModelId=machine==='axl'?'maqAxlModelo':machine==='menor'?'maqMenorModelo':machine==='otra'?'maqOtraModelo':'maqAxModelo';
+  const selectedCaudalId=machine==='axl'?'maqAxlCaudal':machine==='menor'?'maqMenorCaudal':machine==='otra'?'maqOtraCaudal':'maqAxCaudal';
+  const selectedHoldingId=machine==='axl'?'maqAxlHolding':machine==='menor'?'maqMenorHolding':machine==='otra'?'maqOtraHolding':'maqAxHolding';
+  const machineTypeName=machine==='axl'?'AXL (Larga)':machine==='menor'?'Económica':machine==='otra'?'Otra':'AX (Estándar)';
   const selectedModel=metric(selectedModelId)||'--';
   const data={
     'Nombre de la Empresa':values.empresaNombre||'--',
@@ -241,7 +241,7 @@ function App(){
  const batches=Number(view.cells?.realSelBaches?.innerText)||1;
  cells['tituloSimulacionAnim']={innerText:`Simulación Visual de Proceso (Bache ${progress.batch} de ${progress.total})`};cells.animKpiTotalBaches={innerText:view.cells?.realSelBaches?.innerText||'0'};cells.animKpiBacheActual={innerText:`Bache Actual: ${progress.batch} / ${progress.total}`};
  if(profiles.length)cells['opciones-clima-sitio']={removeClass:'d-none'};
- for(const[k,t]of Object.entries({rowMaqAx:'ax',rowMaqAxl:'axl',rowMaqMenor:'menor'}))cells[k]={removeClass:'table-active',addClass:machine===t?'table-active':''};
+ for(const[k,t]of Object.entries({rowMaqAx:'ax',rowMaqAxl:'axl',rowMaqMenor:'menor',rowMaqOtra:'otra'}))cells[k]={removeClass:'table-active',addClass:machine===t?'table-active':''};
  const context:TemplateContext={focusCity:()=>{if(name==='cosecha'&&!(values.buscar_ciudad||'').trim())setSuggestions(frequentCities.slice(0,5));},busy,values,setValue,cells,charts:view.charts||{},chartDetails,action,submit,modal,close:()=>setModal(null),admin:user?.cargo==='Administrador',auth:!user,tabs,months,slot:slot.tipo,grid,lang,custom(node:Element){
    const id=node.attribs.id||'',parent=node.parent instanceof Element?node.parent:null;
    if(id==='cosecha-simuladores-dropdown-container'){

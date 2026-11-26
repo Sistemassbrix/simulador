@@ -83,7 +83,9 @@ function recomendarEquipo(caudalRequerido: any): any {
     let menores = modelosSecadoras.filter((m: any) => m.caudal < caudalRequerido);
     menores.sort((a: any, b: any) => b.caudal - a.caudal); // Sort desc to get the highest one below the limit
     let recomendadaMenor = menores.length > 0 ? menores[0] : modelosSecadoras[0];
-    return { ax: recomendadaAX, axl: recomendadaAXL, menor: recomendadaMenor };
+    // Cuarta máquina ("otra"): alternativa diferente a ax, axl y menor
+    let recomendadaOtra = menores.length > 1 ? menores[1] : (axValidas.length > 1 ? axValidas[1] : (axlValidas.length > 1 ? axlValidas[1] : modelosSecadoras[0]));
+    return { ax: recomendadaAX, axl: recomendadaAXL, menor: recomendadaMenor, otra: recomendadaOtra };
 }
 function ejecutarSimulacion(): any {
     const grano = datosGranos[output.cell('tipoGrano').value];
@@ -309,6 +311,7 @@ function ejecutarSimulacion(): any {
         let holdingAX = maqReq.ax.holding ? maqReq.ax.holding * (rho_grano / 1000) : (maqReq.ax.caudal / 4200);
         let holdingAXL = maqReq.axl.holding ? maqReq.axl.holding * (rho_grano / 1000) : (maqReq.axl.caudal / 4200);
         let holdingMenor = maqReq.menor.holding ? maqReq.menor.holding * (rho_grano / 1000) : (maqReq.menor.caudal / 4200);
+        let holdingOtra = maqReq.otra.holding ? maqReq.otra.holding * (rho_grano / 1000) : (maqReq.otra.caudal / 4200);
         if (tdAxModelo)
             tdAxModelo.innerText = maqReq.ax.modelo;
         if (tdAxCaudal)
@@ -333,6 +336,15 @@ function ejecutarSimulacion(): any {
             tdMenorCaudal.innerText = maqReq.menor.caudal.toLocaleString(input.locale || 'en-US');
         if (tdMenorHolding)
             tdMenorHolding.innerText = holdingMenor.toFixed(1);
+        const tdOtraModelo = output.cell('maqOtraModelo');
+        const tdOtraCaudal = output.cell('maqOtraCaudal');
+        const tdOtraHolding = output.cell('maqOtraHolding');
+        if (tdOtraModelo)
+            tdOtraModelo.innerText = maqReq.otra.modelo;
+        if (tdOtraCaudal)
+            tdOtraCaudal.innerText = maqReq.otra.caudal.toLocaleString(input.locale || 'en-US');
+        if (tdOtraHolding)
+            tdOtraHolding.innerText = holdingOtra.toFixed(1);
         // --- CÁLCULOS REALES (CON SELECCIÓN) ---
         const maqObj = maqReq[maquinaSeleccionada];
         const tituloSimulacionReal = output.cell('tituloSimulacionReal');

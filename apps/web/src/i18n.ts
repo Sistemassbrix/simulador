@@ -292,6 +292,7 @@ export const translations: Record<string, string> = {
   "Día": "Day",
   "Día a Día": "Day by Day",
   "Económica": "Economical",
+  "Otra": "Other",
   "Eficiencia Térmica": "Thermal Efficiency",
   "En esta franja: Humedad promedio": "In this slot: Average humidity",
   "Enero": "January",
